@@ -1,11 +1,102 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My site pupupu</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neoflex JS Homework</title>
+  <!-- Стили -->
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- axios для запросов к API -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </head>
 <body>
-    Hello world!
+
+  <header class="page-header">
+    <h1>Neoflex JS Homework</h1>
+  </header>
+
+  <main>
+
+    <!-- ================= 1. SLIDER ================= -->
+    <section class="section" id="slider-section">
+      <h2>1. Slider</h2>
+      <div class="slider">
+        <button class="slider__btn slider__btn--prev" id="sliderPrev" aria-label="Назад">←</button>
+    
+        <div class="slider__viewport" id="sliderViewport">
+          <p class="slider__loading" id="sliderLoading">Идёт загрузка фото, подождите...</p>
+          <div class="slider__track" id="sliderTrack"></div>
+        </div>
+    
+        <button class="slider__btn slider__btn--next" id="sliderNext" aria-label="Вперёд">→</button>
+      </div>
+    </section>
+
+    <!-- ================= 2. FORM ================= -->
+    <section class="section" id="form-section">
+      <h2>2. Contact Information</h2>
+      <form class="form" id="contactForm" novalidate>
+        <div class="form__field">
+          <label for="fio">FIO *</label>
+          <input type="text" id="fio" name="fio" placeholder="For Example Doe" required />
+          <small class="form__hint">Use only letters</small>
+          <span class="form__error" id="fioError"></span>
+        </div>
+        <div class="form__field">
+          <label for="password">Your password *</label>
+          <input type="password" id="password" name="password" placeholder="Enter the password" required />
+          <small class="form__hint">Not Use -*^</small>
+          <div class="password-strength" id="passwordStrength">
+            <span class="password-strength__bar" id="strengthBar"></span>
+          </div>
+          <span class="form__error" id="passwordError"></span>
+        </div>
+        <button type="submit" class="btn">Submit</button>
+      </form>
+    </section>
+
+    <!-- ================= 3. SEARCH AND FILTER ================= -->
+    <section class="section" id="filter-section">
+      <h2>3. Filterable List</h2>
+      <div class="filter">
+        <input type="search" id="searchInput" placeholder="Search..." aria-label="Search" />
+        <ul class="filter__list" id="filterList">
+          <li>Item 1 Alex</li>
+          <li>Item 2 Olga</li>
+          <li>Item 3</li>
+          <li>Item 4 Anton</li>
+          <li>Item 5 HTML</li>
+          <li>Item 6 CSS</li>
+          <li>Item 7 JS</li>
+          <li>Item 8</li>
+          <li>Item 9</li>
+          <li>Item 10</li>
+        </ul>
+        <p class="filter__empty" id="filterEmpty" hidden>Ничего не найдено</p>
+      </div>
+    </section>
+
+    <!-- ================= 4. CONVERTER CURRENCY ================= -->
+    <section class="section" id="currency-section">
+      <h2>4. Exchange rate in internet bank</h2>
+      <div class="currency">
+        <div class="currency__header">
+          <span>Currency</span>
+          <span id="currencyUpdated"></span>
+        </div>
+        <ul class="currency__list" id="currencyList">
+          <li>Загрузка курсов...</li>
+        </ul>
+        <button class="btn btn--link" id="allCoursesBtn">All courses</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 5. BUTTON UP ================= -->
+  <button class="btn-up" id="btnUp" aria-label="Наверх" hidden>↑</button>
+
+  <!-- JS-логика -->
+  <script src="./app.js"></script>
 </body>
 </html>
